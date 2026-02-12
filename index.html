@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 5</title>
+</head>
+<body>
+    <p>✅ Assignment 5 – Image Preview (File Input)
+
+Task:
+
+Create an <input type="file">
+
+When user selects an image, show preview of that image below.
+
+You should use:
+addEventListener("change", ...) + FileReader</p>
+<div>
+    <input type="file" id="photo">
+    <img width="200" id="preview" style="display: none;">
+    <p id="file-name">No file Chosen</p>
+</div>
+<script>
+    document.getElementById("photo").addEventListener("change",function(event){
+        const file=event.target.files[0];
+        const preview=document.getElementById("preview");
+        const fileName=document.getElementById("file-name");
+        if(file)
+        {
+            fileName.textContent="Selected: "+file.name;
+            const reader=new FileReader();
+            reader.onload=function(){
+                preview.src=reader.result;
+                preview.style.display="block";
+            };
+            reader.readAsDataURL(file);// convert image to base64
+        }
+    });
+</script>
+</body>
+</html>
